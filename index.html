@@ -254,6 +254,7 @@ details p { padding: 0 1.125rem 1.125rem; color: var(--tinta-suave); }
 .preco small { font-size: 1.25rem; vertical-align: 1.1em; margin-right: 0.15em; font-weight: 600; }
 .forma { color: var(--tinta-suave); font-weight: 600; font-size: 0.9375rem; }
 .taxa { color: var(--tinta-suave); font-size: 0.875rem; }
+.vendedor { margin-top: 1rem; color: var(--tinta-suave); font-size: 0.8438rem; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
 .inclui { text-align: left; font-size: 0.9688rem; padding: 1rem; background: var(--creme); border-radius: 14px; }
 .botao {
   position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
@@ -552,6 +553,7 @@ footer .marca { font-size: 1rem; color: var(--tinta); }
         </svg>
         <p><strong>Garantia de 7 dias</strong>Se não fizer sentido para você, peça o reembolso dentro de 7 dias e recebe o valor de volta.</p>
       </div>
+      <div class="vendedor" id="vendedor" hidden></div>
     </div>
   </div>
 </section>
@@ -628,6 +630,18 @@ footer .marca { font-size: 1rem; color: var(--tinta); }
   /* Recarregar ou voltar para a página não conta como visita nova. */
   var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   if (!nav || nav.type === "navigate") conta("pv_vendas");
+})();
+</script>
+<script>
+/* Dados do vendedor: vêm do arquivo vendedor.txt. Só aparece a linha que tiver algo depois dos dois pontos. */
+(function () {
+  var caixa = document.getElementById("vendedor");
+  if (!caixa || !window.fetch) return;
+  fetch("/vendedor.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (texto) {
+    var linhas = texto.split(/\r?\n/).filter(function (l) { return /:\s*\S/.test(l); });
+    linhas.forEach(function (l) { var p = document.createElement("p"); p.textContent = l.trim(); caixa.appendChild(p); });
+    caixa.hidden = !linhas.length;
+  }).catch(function () {});
 })();
 </script>
 </body></html>

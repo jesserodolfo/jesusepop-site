@@ -1,0 +1,4 @@
+Vendido por:
+CNPJ ou CPF:
+Endereço:
+Contato:
